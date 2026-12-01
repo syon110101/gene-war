@@ -3,132 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVITY - 중력의 지배자</title>
+<meta name="theme-color" content="#080f1d">
+<title>GRAVITY — 중력의 지배자</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#29415f;--cyan:#67e8f9;--gold:#facc15}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#080f1d;--panel:#101d30;--panel2:#14253b;--line:#263c59;--cyan:#65e8ff;--mint:#6cf5c2;--gold:#ffd66b;--muted:#8da4bf;--white:#edf7ff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1b3555,#0b1220 58%);font-family:system-ui,-apple-system,"맑은 고딕",sans-serif;color:#edf6ff;display:grid;place-items:center;padding:16px}
-.game{width:min(100%,620px);background:#101d30;border:1px solid #29415f;border-radius:24px;padding:clamp(14px,3vw,22px);box-shadow:0 24px 80px #0008}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{font-size:clamp(27px,6vw,40px);letter-spacing:3px;margin:0;color:var(--cyan)}
-.sub{color:#9db4ce;margin:4px 0 18px;font-size:14px}
-.pill{background:#173c43;color:#8ff5dd;border:1px solid #286b68;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
-.stats{display:flex;gap:10px;margin:14px 0}
-.stat{background:#192b43;border:1px solid var(--line);border-radius:12px;padding:10px 13px;flex:1;color:#a9bfd8;font-size:13px;min-width:0}
-.stat strong{display:block;color:white;font-size:19px;margin-top:2px}
-.board-wrap{background:#0b1627;border:1px solid #29415f;border-radius:18px;padding:clamp(8px,2vw,12px)}
-.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,450px);aspect-ratio:1/1;margin:auto}
-.cell{min-width:0;min-height:0;aspect-ratio:1;border-radius:9px;background:#1b2c43;display:grid;place-items:center;font-size:clamp(18px,4.5vw,32px);border:1px solid #2a405c;user-select:none}
-.wall{background:linear-gradient(145deg,#52677f,#263b54);box-shadow:inset 0 2px 4px #ffffff22}
-.player{background:#164d65;border:2px solid #67e8f9;box-shadow:0 0 18px #22d3ee66}
-.goal{background:#244a36;border:1px solid #4ade80}
-.star{background:#55451b;border:1px solid #eab308}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-button{border:1px solid #355575;background:#1b3552;color:#effaff;border-radius:12px;padding:13px 12px;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-button:active{filter:brightness(1.2);transform:translateY(1px)}
-.primary{background:linear-gradient(135deg,#087e9a,#155e75);border-color:#22d3ee}
-.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px auto 0;max-width:260px}
-.dpad button{padding:12px 4px;font-size:19px}
+body{margin:0;min-height:100vh;padding:28px 16px 40px;background:radial-gradient(ellipse at 50% -10%,#173a5b 0%,#0b1728 42%,#080f1d 78%);font-family:Pretendard,system-ui,-apple-system,"맑은 고딕",sans-serif;color:var(--white);display:flex;justify-content:center;align-items:flex-start}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#6aa4d00d 1px,transparent 1px),linear-gradient(90deg,#6aa4d00d 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.game{position:relative;width:min(100%,850px);border:1px solid #2b4564;border-radius:26px;background:linear-gradient(145deg,#12243aee,#0c192aee);box-shadow:0 30px 100px #0008,inset 0 1px #ffffff0d;overflow:hidden}
+.topline{height:4px;background:linear-gradient(90deg,transparent,var(--cyan),#8b7cff,var(--mint),transparent)}
+.inner{padding:clamp(17px,4vw,32px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#1e536c,#172e4d);border:1px solid #3a8ca5;color:var(--cyan);font-size:26px;box-shadow:0 0 28px #28c8ee20}
+h1{font:800 clamp(25px,5vw,37px) Orbitron,Pretendard,sans-serif;letter-spacing:2px;margin:0;color:#eafaff}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:800;margin-bottom:4px}
+.pill{border:1px solid #2b655f;background:#123a3b;color:#8df5d5;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.subtitle{color:#9bb1c9;font-size:14px;line-height:1.6;margin:12px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:17px}
+.stat{position:relative;overflow:hidden;border:1px solid #2a415e;border-radius:15px;padding:13px 16px;background:linear-gradient(145deg,#1a304a,#14253a);color:#91a9c3;font-size:12px;letter-spacing:.3px}
+.stat:after{content:"";position:absolute;width:65px;height:65px;right:-25px;top:-30px;border-radius:50%;background:#67e8f915}
+.stat strong{display:block;color:#f3f9ff;font:700 23px Orbitron,Pretendard,sans-serif;margin-top:6px;letter-spacing:.5px}
+.stat small{font:500 11px Pretendard,sans-serif;color:#7f9ab6}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:16px;align-items:stretch}
+.board-panel{min-width:0;padding:14px;border-radius:20px;border:1px solid #2a405b;background:linear-gradient(145deg,#091524,#0d1a2b);box-shadow:inset 0 1px #ffffff08}
+.board-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}
+.board-head strong{font-size:12px;letter-spacing:1.5px;color:#c5d8eb}
+.live{display:flex;align-items:center;gap:6px;font-size:10px;color:#6cf5c2;letter-spacing:1px;font-weight:800}
+.live i{width:6px;height:6px;background:#6cf5c2;border-radius:50%;box-shadow:0 0 10px #6cf5c2;display:block}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,500px);aspect-ratio:1;margin:auto}
+.cell{position:relative;min-width:0;min-height:0;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#1b3049,#14263b);border:1px solid #263f5b;overflow:hidden;transition:background .18s,border-color .18s}
+.cell:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff09,transparent 55%);pointer-events:none}
+.wall{background:linear-gradient(145deg,#536b83,#2a4059);border-color:#6c8299;box-shadow:inset 0 2px 4px #ffffff30,inset 0 -4px 8px #0004}
+.wall:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff20;border-radius:6px}
+.wall span{font-size:clamp(15px,3vw,25px);filter:drop-shadow(0 2px 2px #0008)}
+.player{z-index:1;background:radial-gradient(circle at 50% 35%,#277e9a,#10445e 72%);border:1.5px solid #73efff;box-shadow:0 0 22px #22d3ee55,inset 0 0 12px #8af5ff22;animation:spawn .25s ease-out}
+.player span{font-size:clamp(18px,3.7vw,30px);filter:drop-shadow(0 2px 3px #001)}
+.star{background:radial-gradient(circle,#58451b,#332d20);border-color:#9b792e;box-shadow:inset 0 0 14px #facc1522}
+.star span{font-size:clamp(18px,3.7vw,29px);filter:drop-shadow(0 0 8px #facc15aa);animation:twinkle 1.8s ease-in-out infinite}
+.goal{background:radial-gradient(circle,#174d40,#14352f);border-color:#398f70;box-shadow:inset 0 0 15px #34d39920}
+.goal span{font-size:clamp(18px,3.7vw,28px);filter:drop-shadow(0 0 7px #34d39988)}
+@keyframes spawn{from{transform:scale(.65);opacity:.5}to{transform:scale(1);opacity:1}}
+@keyframes twinkle{0%,100%{transform:scale(.92);filter:drop-shadow(0 0 5px #facc1577)}50%{transform:scale(1.08);filter:drop-shadow(0 0 11px #facc15)}}
+.side{display:flex;flex-direction:column;gap:12px}
+.info-card{border:1px solid #293f5b;border-radius:17px;padding:15px;background:linear-gradient(145deg,#182d46,#112239)}
+.info-label{font-size:10px;letter-spacing:1.8px;color:#7f9bb8;font-weight:800}
+.level-number{font:700 30px Orbitron,sans-serif;color:var(--cyan);margin:7px 0 3px}
+.level-name{font-size:13px;color:#e2effb;font-weight:700}
+.level-desc{font-size:11px;line-height:1.6;color:#91a8c1;margin-top:9px}
+.progress{height:5px;border-radius:99px;background:#263b54;overflow:hidden;margin-top:13px}
+.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,#37c8ed,#75f0c7);border-radius:99px;transition:width .25s}
+.control-card{flex:1;border:1px solid #293f5b;border-radius:17px;padding:15px;background:linear-gradient(145deg,#152a42,#102037)}
+.control-title{font-size:10px;letter-spacing:1.6px;color:#91a9c3;font-weight:800;margin-bottom:11px}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:190px;margin:0 auto}
 .dpad .empty{visibility:hidden}
-.hint{font-size:13px;line-height:1.6;color:#9db4ce;margin:14px 2px 0}
-.message{min-height:28px;text-align:center;color:#fde68a;font-weight:700;margin:12px 0 0}
-.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;color:#a9bfd8;font-size:12px;margin-top:12px}
-@media(max-width:430px){body{padding:8px}.game{border-radius:18px}.stats{gap:6px}.stat{padding:8px;font-size:12px}.stat strong{font-size:17px}.board{gap:4px}.cell{border-radius:6px}.controls button{font-size:13px;padding:12px 6px}}
+.dpad button{height:47px;padding:0;font-size:20px}
+button{font-family:inherit;border:1px solid #3a5877;background:linear-gradient(145deg,#244361,#19324d);color:#edf8ff;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .12s,border-color .12s;box-shadow:0 3px 0 #0a1727}
+button:hover{filter:brightness(1.18);border-color:#67cce6}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1727}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.dpad button.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #67e8f944,0 0 16px #67e8f922}
+.gravity-readout{margin:12px auto 0;text-align:center;font-size:11px;color:#8da8c2}
+.gravity-readout b{color:var(--cyan)}
+.actions{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:15px}
+.actions button{min-height:51px}
+.primary{border-color:#39c8df;background:linear-gradient(115deg,#087d9a,#12627b);box-shadow:0 4px 18px #12b9d533,0 3px 0 #07445a;color:white}
+.secondary{background:linear-gradient(145deg,#1b334e,#14283f);border-color:#3a526f;color:#c9d9e9}
+.message{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:13px;padding:10px 13px;border:1px solid #574b2b;border-radius:13px;background:linear-gradient(90deg,#2b291e,#242719);color:#f8d98a;font-size:12px;font-weight:700;text-align:center;line-height:1.5}
+.message.success{border-color:#276b5a;background:linear-gradient(90deg,#15372f,#192f2c);color:#91f5d3}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px;color:#718ba7;font-size:10px;letter-spacing:.3px}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:5px}
+kbd{font:600 10px Pretendard,sans-serif;border:1px solid #3a5069;border-radius:4px;padding:2px 5px;color:#9db4ce;background:#14253a}
+.overlay{position:absolute;inset:4px 0 0;z-index:5;display:none;place-items:center;background:#06101ddd;backdrop-filter:blur(7px);padding:22px}
+.overlay.show{display:grid}
+.modal{width:min(100%,390px);padding:28px;border-radius:22px;text-align:center;border:1px solid #3a6b78;background:linear-gradient(145deg,#19334b,#101f32);box-shadow:0 25px 80px #0009}
+.modal-icon{font-size:46px;margin-bottom:12px}
+.modal h2{font:700 23px Orbitron,Pretendard,sans-serif;color:var(--cyan);margin:0 0 10px}
+.modal p{font-size:13px;line-height:1.7;color:#a7bdd2;margin:0 0 20px}
+.modal button{width:100%;min-height:48px;background:linear-gradient(110deg,#087d9a,#12627b);border-color:#39c8df}
+@media(max-width:700px){
+ body{padding:10px 8px 24px}.game{border-radius:20px}.inner{padding:15px}
+ .game-layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}
+ .info-card,.control-card{padding:12px}.level-number{font-size:25px}.level-desc{margin-top:5px}
+ .dpad button{height:40px}.control-title{margin-bottom:8px}
+ .board{gap:5px}.cell{border-radius:8px}
+}
+@media(max-width:390px){
+ .pill{font-size:9px;padding:7px 9px}.logo{width:41px;height:41px}.subtitle{font-size:12px}
+ .stats{gap:7px}.stat{padding:10px}.stat strong{font-size:18px}
+ .side{gap:8px}.info-card,.control-card{padding:10px}.dpad{gap:4px}.dpad button{height:36px}
+ .actions{gap:7px}.actions button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="game">
-  <header><h1>GRAVITY</h1><span class="pill">중력 퍼즐 게임</span></header>
-  <p class="sub">중력의 방향을 바꾸고 별을 모아 출구로 탈출하라!</p>
-  <section class="stats">
-    <div class="stat">스테이지<strong id="stage">1 / 5</strong></div>
-    <div class="stat">이동 횟수<strong id="moves">0</strong></div>
-    <div class="stat">별 획득<strong id="starStatus">0 / 1</strong></div>
+<div class="topline"></div>
+<div class="inner">
+<header>
+ <div class="brand"><div class="logo">✧</div><div><div class="kicker">PHYSICS PUZZLE / 01</div><h1>GRAVITY</h1></div></div>
+ <span class="pill">중력의 지배자</span>
+</header>
+<p class="subtitle">중력의 방향을 바꾸고, 별을 회수해 탈출구를 열어라.</p>
+<section class="stats">
+ <div class="stat">STAGE<strong id="stage">01 <small>/ 05</small></strong></div>
+ <div class="stat">MOVES<strong id="moves">00</strong></div>
+ <div class="stat">ENERGY CORE<strong id="starStatus">0 <small>/ 1</small></strong></div>
+</section>
+<div class="game-layout">
+ <section class="board-panel">
+  <div class="board-head"><strong>MISSION FIELD</strong><span class="live"><i></i> SYSTEM ONLINE</span></div>
+  <div id="board" class="board" role="grid" aria-label="중력 퍼즐 게임판"></div>
+ </section>
+ <aside class="side">
+  <section class="info-card">
+   <div class="info-label">CURRENT MISSION</div>
+   <div class="level-number" id="levelNumber">01</div>
+   <div class="level-name" id="levelName">첫 번째 중력</div>
+   <div class="level-desc" id="levelDesc">중력 방향을 바꿔 별을 회수하고 출구로 이동하세요.</div>
+   <div class="progress"><span id="progress"></span></div>
   </section>
-  <div class="board-wrap"><div id="board" class="board" aria-label="게임 보드"></div></div>
-  <div class="legend"><span>🧑‍🚀 캐릭터</span><span>🧱 벽</span><span>⭐ 별</span><span>🚪 출구</span></div>
-  <div class="dpad">
-    <span class="empty"></span><button data-dir="up" aria-label="위쪽 중력">⬆️</button><span class="empty"></span>
-    <button data-dir="left" aria-label="왼쪽 중력">⬅️</button><button data-dir="down" aria-label="아래쪽 중력">⬇️</button><button data-dir="right" aria-label="오른쪽 중력">➡️</button>
-  </div>
-  <div class="controls">
-    <button class="primary" id="apply">중력 적용하기</button>
-    <button id="reset">스테이지 다시 시작</button>
-  </div>
-  <p class="hint">방향 버튼으로 중력을 선택한 뒤 <b>중력 적용하기</b>를 누르세요. 캐릭터는 벽이나 맵 끝에 닿을 때까지 미끄러집니다. 이동 경로에 별이 있으면 지나가면서 획득합니다. 키보드 방향키와 Enter 키로도 조작할 수 있어요.</p>
-  <div id="message" class="message" role="status" aria-live="polite">중력 방향을 선택해 보세요!</div>
+  <section class="control-card">
+   <div class="control-title">GRAVITY CONTROL</div>
+   <div class="dpad">
+    <span class="empty"></span><button data-dir="up" aria-label="위쪽 중력">↑</button><span class="empty"></span>
+    <button data-dir="left" aria-label="왼쪽 중력">←</button><button data-dir="down" aria-label="아래쪽 중력">↓</button><button data-dir="right" aria-label="오른쪽 중력">→</button>
+   </div>
+   <div class="gravity-readout">SELECTED : <b id="directionLabel">DOWN</b></div>
+  </section>
+ </aside>
+</div>
+<div class="actions">
+ <button class="primary" id="apply">중력 적용하기&nbsp; ↗</button>
+ <button class="secondary" id="reset">↻ 다시 시작</button>
+</div>
+<div id="message" class="message" role="status" aria-live="polite">✦ 중력 방향을 선택하고 적용해 보세요.</div>
+<div class="footer">
+ <div class="legend"><span>🧑‍🚀 탐사자</span><span>▰ 장애물</span><span>⭐ 에너지 코어</span><span>🚪 탈출구</span></div>
+ <div><kbd>← ↑ ↓ →</kbd> 이동 방향 &nbsp; <kbd>ENTER</kbd> 적용</div>
+</div>
+</div>
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <div class="modal-icon" id="modalIcon">✦</div>
+  <h2 id="modalTitle">MISSION CLEAR</h2>
+  <p id="modalText">에너지 코어를 회수하고 탈출에 성공했습니다.</p>
+  <button id="modalButton">다음 스테이지</button>
+ </div>
+</div>
 </main>
 <script>
 'use strict';
-const SIZE=6;
-const stages=[
- {start:[0,5],goal:[5,0],star:[4,1],walls:[[1,1],[3,1],[1,3],[3,3],[4,3],[2,4]]},
- {start:[0,5],goal:[5,0],star:[3,2],walls:[[2,0],[2,1],[2,3],[4,3],[1,4],[4,5],[4,1]]},
- {start:[0,5],goal:[5,0],star:[4,2],walls:[[1,1],[3,1],[5,1],[1,3],[3,3],[5,3],[2,5],[4,4]]},
- {start:[0,0],goal:[5,5],star:[3,4],walls:[[2,0],[2,1],[4,1],[1,2],[3,2],[4,3],[1,4]]},
- {start:[5,5],goal:[0,0],star:[1,2],walls:[[3,5],[3,4],[1,4],[4,3],[2,2],[4,1],[2,0]]}
-];
+const N=6;
+const base={start:[0,5],goal:[5,0],star:[4,1],walls:[[0,4],[5,1],[3,2],[4,0]]};
+function rotatePoint(p,r){let [x,y]=p;for(let i=0;i<r;i++)[x,y]=[N-1-y,x];return [x,y];}
+function makeStage(r){
+ return {start:rotatePoint(base.start,r),goal:rotatePoint(base.goal,r),star:rotatePoint(base.star,r),walls:base.walls.map(p=>rotatePoint(p,r))};
+}
+const stages=[0,1,2,3,0].map(makeStage);
+const names=['첫 번째 중력','회전하는 공간','반대편 탈출','중력의 미로','최종 시험'];
+const descriptions=['기본 중력 조작을 익히세요. 벽을 이용하면 원하는 위치에서 멈출 수 있습니다.','공간이 90도 회전했습니다. 방향 감각을 유지하세요.','중력이 반전된 구역입니다. 출구의 위치를 확인하세요.','익숙한 원리도 방향이 바뀌면 새로운 퍼즐이 됩니다.','마지막 시험입니다. 별을 회수하고 탈출하세요.'];
 const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-let stage=0,player=[0,0],moves=0,hasStar=false,won=false,selected='down';
+const labels={up:'UP',down:'DOWN',left:'LEFT',right:'RIGHT'};
 const $=id=>document.getElementById(id);
+let stage=0,player=[0,0],moves=0,hasStar=false,won=false,selected='down';
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
-const hasWall=(s,x,y)=>s.walls.some(([a,b])=>a===x&&b===y);
+const current=()=>stages[stage];
+const wallAt=(s,x,y)=>s.walls.some(([a,b])=>a===x&&b===y);
 function setup(){
- const s=stages[stage];player=[...s.start];moves=0;hasStar=false;won=false;selected='down';
- $('message').textContent='중력 방향을 선택해 보세요!';
- $('apply').textContent='중력 적용하기';render();
+ const s=current();player=[...s.start];moves=0;hasStar=false;won=false;selected='down';
+ $('overlay').classList.remove('show');$('message').className='message';$('message').textContent='✦ 중력 방향을 선택하고 적용해 보세요.';
+ $('apply').textContent='중력 적용하기  ↗';$('levelNumber').textContent=String(stage+1).padStart(2,'0');
+ $('levelName').textContent=names[stage];$('levelDesc').textContent=descriptions[stage];
+ $('progress').style.width=((stage+1)/stages.length*100)+'%';
+ render();
 }
 function render(){
- const s=stages[stage],board=$('board');board.replaceChildren();
- for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
-  const c=document.createElement('div');c.className='cell';
-  if(hasWall(s,x,y)){c.classList.add('wall');c.textContent='🧱';}
-  else if(same(player,[x,y])){c.classList.add('player');c.textContent='🧑‍🚀';}
-  else if(same(s.goal,[x,y])){c.classList.add('goal');c.textContent='🚪';}
-  else if(!hasStar&&same(s.star,[x,y])){c.classList.add('star');c.textContent='⭐';}
-  board.appendChild(c);
+ const s=current(),board=$('board');board.replaceChildren();
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const cell=document.createElement('div');cell.className='cell';cell.setAttribute('role','gridcell');
+  if(wallAt(s,x,y)){cell.classList.add('wall');cell.innerHTML='<span>▰</span>';cell.setAttribute('aria-label','장애물');}
+  else if(same(player,[x,y])){cell.classList.add('player');cell.innerHTML='<span>🧑‍🚀</span>';cell.setAttribute('aria-label','탐사자');}
+  else if(same(s.goal,[x,y])){cell.classList.add('goal');cell.innerHTML='<span>🚪</span>';cell.setAttribute('aria-label','탈출구');}
+  else if(!hasStar&&same(s.star,[x,y])){cell.classList.add('star');cell.innerHTML='<span>⭐</span>';cell.setAttribute('aria-label','에너지 코어');}
+  else{cell.setAttribute('aria-label','빈 칸');}
+  board.appendChild(cell);
  }
- $('stage').textContent=(stage+1)+' / '+stages.length;
- $('moves').textContent=moves;
- $('starStatus').textContent=hasStar?'1 / 1':'0 / 1';
- document.querySelectorAll('[data-dir]').forEach(b=>b.style.outline=b.dataset.dir===selected?'2px solid #67e8f9':'none');
+ $('stage').innerHTML=String(stage+1).padStart(2,'0')+' <small>/ '+String(stages.length).padStart(2,'0')+'</small>';
+ $('moves').textContent=String(moves).padStart(2,'0');
+ $('starStatus').innerHTML=(hasStar?'1':'0')+' <small>/ 1</small>';
+ $('directionLabel').textContent=labels[selected];
+ document.querySelectorAll('[data-dir]').forEach(b=>b.classList.toggle('selected',b.dataset.dir===selected));
 }
 function applyGravity(){
  if(won)return;
- const [dx,dy]=dirs[selected],s=stages[stage];let [x,y]=player,steps=0,collected=false;
- while(steps<SIZE){
+ const [dx,dy]=dirs[selected],s=current();let [x,y]=player,steps=0,collected=false;
+ while(steps<N){
   const nx=x+dx,ny=y+dy;
-  if(nx<0||nx>=SIZE||ny<0||ny>=SIZE||hasWall(s,nx,ny))break;
+  if(nx<0||nx>=N||ny<0||ny>=N||wallAt(s,nx,ny))break;
   x=nx;y=ny;steps++;
   if(!hasStar&&same([x,y],s.star)){hasStar=true;collected=true;}
  }
- if(x===player[0]&&y===player[1]){
-  $('message').textContent='이 방향으로는 움직일 수 없어요!';return;
- }
+ if(x===player[0]&&y===player[1]){$('message').textContent='⛔ 이 방향은 장애물로 막혀 있습니다.';return;}
  player=[x,y];moves++;
  if(same(player,s.goal)){
-  won=true;
-  $('message').textContent=hasStar?'🎉 별을 모으고 스테이지 클리어!':'출구 도착! 별을 놓쳤어요. 다시 도전해 보세요!';
-  $('apply').textContent=stage===stages.length-1?'게임 다시 시작':'다음 스테이지';
- }else if(collected){$('message').textContent='⭐ 별을 획득했어요! 출구를 찾아보세요.';}
- else{$('message').textContent='중력이 적용됐어요. 다음 방향을 선택하세요.';}
- render();
+  if(hasStar){won=true;$('message').className='message success';$('message').textContent='✦ 에너지 코어 확보! 탈출 경로가 열렸습니다.';render();showClear();}
+  else{$('message').textContent='🔒 출구가 잠겨 있습니다. 먼저 에너지 코어를 회수하세요.';render();}
+ }else if(collected){$('message').className='message success';$('message').textContent='✦ 에너지 코어 확보! 이제 탈출구로 이동하세요.';render();}
+ else{$('message').className='message';$('message').textContent='중력 적용 완료. 다음 방향을 선택하세요.';render();}
 }
-function nextStage(){
- if(!won)return;
- stage=stage<stages.length-1?stage+1:0;
- setup();
+function showClear(){
+ $('modalIcon').textContent='✦';$('modalTitle').textContent=stage===stages.length-1?'ALL MISSIONS CLEAR':'MISSION CLEAR';
+ $('modalText').textContent='스테이지 '+(stage+1)+' 클리어 · 총 '+moves+'회 이동 · 에너지 코어 회수 완료';
+ $('modalButton').textContent=stage===stages.length-1?'처음부터 다시 플레이':'다음 스테이지';
+ $('overlay').classList.add('show');
 }
-document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{
- selected=b.dataset.dir;render();
-}));
-$('apply').addEventListener('click',()=>won?nextStage():applyGravity());
+function nextStage(){if(!won)return;stage=stage<stages.length-1?stage+1:0;setup();}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.dir;render();}));
+$('apply').addEventListener('click',applyGravity);
 $('reset').addEventListener('click',setup);
+$('modalButton').addEventListener('click',nextStage);
 document.addEventListener('keydown',e=>{
  const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
  if(map[e.key]){e.preventDefault();selected=map[e.key];render();}
- if(e.key==='Enter'||e.key===' '){e.preventDefault();won?nextStage():applyGravity();}
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();if(won)nextStage();else applyGravity();}
+ if(e.key==='Escape')$('overlay').classList.remove('show');
 });
 setup();
 </script>
