@@ -32,14 +32,13 @@ h1{font:800 clamp(25px,5vw,37px) Orbitron,Pretendard,sans-serif;letter-spacing:2
 .board-head strong{font-size:12px;letter-spacing:1.5px;color:#c5d8eb}
 .live{display:flex;align-items:center;gap:6px;font-size:10px;color:#6cf5c2;letter-spacing:1px;font-weight:800}
 .live i{width:6px;height:6px;background:#6cf5c2;border-radius:50%;box-shadow:0 0 10px #6cf5c2;display:block}
-.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,500px);aspect-ratio:1;margin:auto}
+.board{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,500px);aspect-ratio:1;margin:auto}
 .cell{position:relative;min-width:0;min-height:0;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#1b3049,#14263b);border:1px solid #263f5b;overflow:hidden;transition:background .18s,border-color .18s}
 .cell:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff09,transparent 55%);pointer-events:none}
 .wall{background:linear-gradient(145deg,#536b83,#2a4059);border-color:#6c8299;box-shadow:inset 0 2px 4px #ffffff30,inset 0 -4px 8px #0004}
 .wall:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff20;border-radius:6px}
 .wall span{font-size:clamp(15px,3vw,25px);filter:drop-shadow(0 2px 2px #0008)}
-.player{z-index:1;background:radial-gradient(circle at 50% 35%,#277e9a,#10445e 72%);border:1.5px solid #73efff;box-shadow:0 0 22px #22d3ee55,inset 0 0 12px #8af5ff22;animation:spawn .25s ease-out}
-.player span{font-size:clamp(18px,3.7vw,30px);filter:drop-shadow(0 2px 3px #001)}
+.avatar{position:absolute;z-index:4;width:calc(100% / 6 - 8px);height:calc(100% / 6 - 8px);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 28%,#42d9f5,#075071 72%);border:2px solid #9af4ff;box-shadow:0 0 24px #22d3ee99;transform:translate(-50%,-50%);pointer-events:none;will-change:left,top}.avatar span{font-size:clamp(18px,3.7vw,30px)}.gravity-value{margin:8px 0;color:var(--cyan);font-size:25px}.gravity-value span{font-size:11px;color:#91a9c3}.gravity-slider{width:100%;accent-color:#65e8ff;margin:12px 0}.slider-labels{display:flex;justify-content:space-between;font-size:10px;color:#829bb5}.move-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.move-pad button{height:39px;padding:0}
 .star{background:radial-gradient(circle,#58451b,#332d20);border-color:#9b792e;box-shadow:inset 0 0 14px #facc1522}
 .star span{font-size:clamp(18px,3.7vw,29px);filter:drop-shadow(0 0 8px #facc15aa);animation:twinkle 1.8s ease-in-out infinite}
 .goal{background:radial-gradient(circle,#174d40,#14352f);border-color:#398f70;box-shadow:inset 0 0 15px #34d39920}
@@ -107,7 +106,7 @@ kbd{font:600 10px Pretendard,sans-serif;border:1px solid #3a5069;border-radius:4
  <div class="brand"><div class="logo">✧</div><div><div class="kicker">PHYSICS PUZZLE / 01</div><h1>GRAVITY</h1></div></div>
  <span class="pill">중력의 지배자</span>
 </header>
-<p class="subtitle">중력의 방향을 바꾸고, 별을 회수해 탈출구를 열어라.</p>
+<p class="subtitle">중력은 아래로 고정된다. 중력의 세기를 조절하고 직접 움직여 탈출하라.</p>
 <section class="stats">
  <div class="stat">STAGE<strong id="stage">01 <small>/ 05</small></strong></div>
  <div class="stat">MOVES<strong id="moves">00</strong></div>
@@ -127,23 +126,18 @@ kbd{font:600 10px Pretendard,sans-serif;border:1px solid #3a5069;border-radius:4
    <div class="progress"><span id="progress"></span></div>
   </section>
   <section class="control-card">
-   <div class="control-title">GRAVITY CONTROL</div>
-   <div class="dpad">
-    <span class="empty"></span><button data-dir="up" aria-label="위쪽 중력">↑</button><span class="empty"></span>
-    <button data-dir="left" aria-label="왼쪽 중력">←</button><button data-dir="down" aria-label="아래쪽 중력">↓</button><button data-dir="right" aria-label="오른쪽 중력">→</button>
-   </div>
-   <div class="gravity-readout">SELECTED : <b id="directionLabel">DOWN</b></div>
+   <div class="control-title">GRAVITY STRENGTH</div><div class="gravity-value"><b id="gravityValue">5.0</b><span>m/s²</span></div><input id="gravitySlider" type="range" min="1" max="10" step="0.5" value="5"><div class="slider-labels"><span>약한 중력</span><span>강한 중력</span></div><div class="gravity-readout">방향: <b>↓ 아래쪽 고정</b></div><div class="move-pad"><button data-move="left">←</button><button data-move="jump">↑ 점프</button><button data-move="right">→</button></div>
   </section>
  </aside>
 </div>
 <div class="actions">
- <button class="primary" id="apply">중력 적용하기&nbsp; ↗</button>
+ <button class="primary" id="startBtn">시뮬레이션 시작</button>
  <button class="secondary" id="reset">↻ 다시 시작</button>
 </div>
 <div id="message" class="message" role="status" aria-live="polite">✦ 중력 방향을 선택하고 적용해 보세요.</div>
 <div class="footer">
  <div class="legend"><span>🧑‍🚀 탐사자</span><span>▰ 장애물</span><span>⭐ 에너지 코어</span><span>🚪 탈출구</span></div>
- <div><kbd>← ↑ ↓ →</kbd> 이동 방향 &nbsp; <kbd>ENTER</kbd> 적용</div>
+ <div><kbd>← →</kbd> 이동 &nbsp; <kbd>↑</kbd> 점프</div>
 </div>
 </div>
 <div class="overlay" id="overlay">
@@ -155,84 +149,37 @@ kbd{font:600 10px Pretendard,sans-serif;border:1px solid #3a5069;border-radius:4
  </div>
 </div>
 </main>
-<script>
-'use strict';
-const N=6;
+<script>'use strict';
+const N=6,$=id=>document.getElementById(id);
 const base={start:[0,5],goal:[5,0],star:[4,1],walls:[[0,4],[5,1],[3,2],[4,0]]};
-function rotatePoint(p,r){let [x,y]=p;for(let i=0;i<r;i++)[x,y]=[N-1-y,x];return [x,y];}
-function makeStage(r){
- return {start:rotatePoint(base.start,r),goal:rotatePoint(base.goal,r),star:rotatePoint(base.star,r),walls:base.walls.map(p=>rotatePoint(p,r))};
-}
-const stages=[0,1,2,3,0].map(makeStage);
-const names=['첫 번째 중력','회전하는 공간','반대편 탈출','중력의 미로','최종 시험'];
-const descriptions=['기본 중력 조작을 익히세요. 벽을 이용하면 원하는 위치에서 멈출 수 있습니다.','공간이 90도 회전했습니다. 방향 감각을 유지하세요.','중력이 반전된 구역입니다. 출구의 위치를 확인하세요.','익숙한 원리도 방향이 바뀌면 새로운 퍼즐이 됩니다.','마지막 시험입니다. 별을 회수하고 탈출하세요.'];
-const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-const labels={up:'UP',down:'DOWN',left:'LEFT',right:'RIGHT'};
-const $=id=>document.getElementById(id);
-let stage=0,player=[0,0],moves=0,hasStar=false,won=false,selected='down';
-const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
-const current=()=>stages[stage];
-const wallAt=(s,x,y)=>s.walls.some(([a,b])=>a===x&&b===y);
-function setup(){
- const s=current();player=[...s.start];moves=0;hasStar=false;won=false;selected='down';
- $('overlay').classList.remove('show');$('message').className='message';$('message').textContent='✦ 중력 방향을 선택하고 적용해 보세요.';
- $('apply').textContent='중력 적용하기  ↗';$('levelNumber').textContent=String(stage+1).padStart(2,'0');
- $('levelName').textContent=names[stage];$('levelDesc').textContent=descriptions[stage];
- $('progress').style.width=((stage+1)/stages.length*100)+'%';
- render();
-}
-function render(){
- const s=current(),board=$('board');board.replaceChildren();
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  const cell=document.createElement('div');cell.className='cell';cell.setAttribute('role','gridcell');
-  if(wallAt(s,x,y)){cell.classList.add('wall');cell.innerHTML='<span>▰</span>';cell.setAttribute('aria-label','장애물');}
-  else if(same(player,[x,y])){cell.classList.add('player');cell.innerHTML='<span>🧑‍🚀</span>';cell.setAttribute('aria-label','탐사자');}
-  else if(same(s.goal,[x,y])){cell.classList.add('goal');cell.innerHTML='<span>🚪</span>';cell.setAttribute('aria-label','탈출구');}
-  else if(!hasStar&&same(s.star,[x,y])){cell.classList.add('star');cell.innerHTML='<span>⭐</span>';cell.setAttribute('aria-label','에너지 코어');}
-  else{cell.setAttribute('aria-label','빈 칸');}
-  board.appendChild(cell);
- }
- $('stage').innerHTML=String(stage+1).padStart(2,'0')+' <small>/ '+String(stages.length).padStart(2,'0')+'</small>';
- $('moves').textContent=String(moves).padStart(2,'0');
- $('starStatus').innerHTML=(hasStar?'1':'0')+' <small>/ 1</small>';
- $('directionLabel').textContent=labels[selected];
- document.querySelectorAll('[data-dir]').forEach(b=>b.classList.toggle('selected',b.dataset.dir===selected));
-}
-function applyGravity(){
- if(won)return;
- const [dx,dy]=dirs[selected],s=current();let [x,y]=player,steps=0,collected=false;
- while(steps<N){
-  const nx=x+dx,ny=y+dy;
-  if(nx<0||nx>=N||ny<0||ny>=N||wallAt(s,nx,ny))break;
-  x=nx;y=ny;steps++;
-  if(!hasStar&&same([x,y],s.star)){hasStar=true;collected=true;}
- }
- if(x===player[0]&&y===player[1]){$('message').textContent='⛔ 이 방향은 장애물로 막혀 있습니다.';return;}
- player=[x,y];moves++;
- if(same(player,s.goal)){
-  if(hasStar){won=true;$('message').className='message success';$('message').textContent='✦ 에너지 코어 확보! 탈출 경로가 열렸습니다.';render();showClear();}
-  else{$('message').textContent='🔒 출구가 잠겨 있습니다. 먼저 에너지 코어를 회수하세요.';render();}
- }else if(collected){$('message').className='message success';$('message').textContent='✦ 에너지 코어 확보! 이제 탈출구로 이동하세요.';render();}
- else{$('message').className='message';$('message').textContent='중력 적용 완료. 다음 방향을 선택하세요.';render();}
-}
-function showClear(){
- $('modalIcon').textContent='✦';$('modalTitle').textContent=stage===stages.length-1?'ALL MISSIONS CLEAR':'MISSION CLEAR';
- $('modalText').textContent='스테이지 '+(stage+1)+' 클리어 · 총 '+moves+'회 이동 · 에너지 코어 회수 완료';
- $('modalButton').textContent=stage===stages.length-1?'처음부터 다시 플레이':'다음 스테이지';
- $('overlay').classList.add('show');
-}
-function nextStage(){if(!won)return;stage=stage<stages.length-1?stage+1:0;setup();}
-document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.dir;render();}));
-$('apply').addEventListener('click',applyGravity);
-$('reset').addEventListener('click',setup);
-$('modalButton').addEventListener('click',nextStage);
-document.addEventListener('keydown',e=>{
- const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
- if(map[e.key]){e.preventDefault();selected=map[e.key];render();}
- if(e.key==='Enter'||e.key===' '){e.preventDefault();if(won)nextStage();else applyGravity();}
- if(e.key==='Escape')$('overlay').classList.remove('show');
-});
-setup();
-</script>
+function rotate(p,n){let [x,y]=p;for(let i=0;i<n;i++)[x,y]=[5-y,x];return [x,y];}
+const stages=[0,1,2,3,0].map(n=>({start:rotate(base.start,n),goal:rotate(base.goal,n),star:rotate(base.star,n),walls:base.walls.map(p=>rotate(p,n))}));
+const names=['첫 번째 중력','중력 적응','낮은 중력','장애물 통과','최종 시험'];
+let stage=0,p={x:.5,y:5.5,vx:0,vy:0},gravity=5,keys={},running=false,ground=false,won=false,star=false,moves=0,last=0,raf=0;
+const q=()=>stages[stage],wall=(x,y)=>q().walls.some(([a,b])=>x>a&&x<a+1&&y>b&&y<b+1);
+function setup(){cancelAnimationFrame(raf);running=false;won=false;star=false;moves=0;keys={};p={x:q().start[0]+.5,y:q().start[1]+.5,vx:0,vy:0};gravity=Number($('gravitySlider').value);$('gravityValue').textContent=gravity.toFixed(1);$('overlay').classList.remove('show');$('message').className='message';$('message').textContent='중력 세기를 설정하고 시뮬레이션을 시작하세요.';$('startBtn').textContent='시뮬레이션 시작';$('stage').innerHTML=String(stage+1).padStart(2,'0')+' <small>/ 05</small>';$('levelNumber').textContent=String(stage+1).padStart(2,'0');$('levelName').textContent=names[stage];$('levelDesc').textContent='중력은 아래쪽으로만 작용합니다. 좌우 이동과 점프로 별을 획득하세요.';$('progress').style.width=((stage+1)/5*100)+'%';draw();}
+function draw(){const board=$('board');board.replaceChildren();for(let y=0;y<6;y++)for(let x=0;x<6;x++){const c=document.createElement('div');c.className='cell';if(q().walls.some(([a,b])=>a===x&&b===y)){c.classList.add('wall');c.textContent='▰';}else if(q().goal[0]===x&&q().goal[1]===y){c.classList.add('goal');c.textContent='🚪';}else if(!star&&q().star[0]===x&&q().star[1]===y){c.classList.add('star');c.textContent='⭐';}board.appendChild(c);}const av=document.createElement('div');av.id='avatar';av.className='avatar';av.textContent='🧑‍🚀';board.appendChild(av);place();$('moves').textContent=String(moves).padStart(2,'0');$('starStatus').innerHTML=(star?'1':'0')+' <small>/ 1</small>';}
+function place(){const a=$('avatar');if(a){a.style.left=(p.x/6*100)+'%';a.style.top=(p.y/6*100)+'%';}}
+function start(){if(running||won)return;running=true;last=performance.now();$('startBtn').textContent='시뮬레이션 진행 중';raf=requestAnimationFrame(tick);}
+function jump(){if(!running)start();if(ground){p.vy=-4.2;ground=false;moves++;$('moves').textContent=String(moves).padStart(2,'0');}}
+function tick(t){if(!running)return;const dt=Math.min((t-last)/1000||0,.025);last=t;
+ p.vy=Math.min(p.vy+gravity*dt,8);const target=keys.left?-3:keys.right?3:0;p.vx+=(target-p.vx)*Math.min(1,dt*14);
+ let nx=p.x+p.vx*dt,r=.32;
+ if(p.vx>0&&q().walls.some(([x,y])=>nx+r>x&&p.x+r<=x+.05&&p.y+r>y&&p.y-r<y+1)){nx=Math.floor(nx+r)-r;p.vx=0;}
+ if(p.vx<0&&q().walls.some(([x,y])=>nx-r<x+1&&p.x-r>=x+.95&&p.y+r>y&&p.y-r<y+1)){nx=Math.ceil(nx-r)+r;p.vx=0;}
+ p.x=Math.max(r,Math.min(6-r,nx));let ny=p.y+p.vy*dt;ground=false;
+ if(p.vy>=0){for(const [x,y] of q().walls)if(p.x+r>x&&p.x-r<x+1&&p.y+r<=y+.08&&ny+r>=y){ny=y-r;p.vy=0;ground=true;}if(ny+r>=6){ny=6-r;p.vy=0;ground=true;}}
+ else{for(const [x,y] of q().walls)if(p.x+r>x&&p.x-r<x+1&&p.y-r>=y+.92&&ny-r<=y+1){ny=y+1+r;p.vy=0;}if(ny-r<0){ny=r;p.vy=0;}}
+ p.y=ny;
+ if(!star&&p.x+r>q().star[0]&&p.x-r<q().star[0]+1&&p.y+r>q().star[1]&&p.y-r<q().star[1]+1){star=true;$('starStatus').innerHTML='1 <small>/ 1</small>';$('message').className='message success';$('message').textContent='에너지 코어 획득! 출구로 이동하세요.';draw();}
+ if(star&&p.x+r>q().goal[0]&&p.x-r<q().goal[0]+1&&p.y+r>q().goal[1]&&p.y-r<q().goal[1]+1){won=true;running=false;$('message').textContent='탈출 성공!';showClear();}
+ place();raf=requestAnimationFrame(tick);}
+function showClear(){$('modalTitle').textContent=stage===4?'ALL MISSIONS CLEAR':'MISSION CLEAR';$('modalText').textContent='스테이지 '+(stage+1)+' 클리어 · '+moves+'회 조작';$('modalButton').textContent=stage===4?'처음부터 다시 플레이':'다음 스테이지';$('overlay').classList.add('show');}
+function next(){if(!won)return;stage=stage===4?0:stage+1;setup();}
+$('gravitySlider').addEventListener('input',e=>{gravity=Number(e.target.value);$('gravityValue').textContent=gravity.toFixed(1);});
+document.querySelectorAll('[data-move]').forEach(b=>{const m=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();if(m==='jump')jump();else{keys[m]=true;start();}});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(m!=='jump')keys[m]=false;}));});
+$('startBtn').addEventListener('click',start);$('reset').addEventListener('click',setup);$('modalButton').addEventListener('click',next);
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'){keys.left=true;start();}if(e.key==='ArrowRight'){keys.right=true;start();}if((e.key==='ArrowUp'||e.key===' ')&&!e.repeat)jump();if(e.key==='Enter'&&won)next();});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keys.left=false;if(e.key==='ArrowRight')keys.right=false;});window.addEventListener('blur',()=>{keys.left=false;keys.right=false;});setup();</script>
 </body>
 </html>
