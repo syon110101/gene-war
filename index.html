@@ -2,31 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GRAVITY - 중력의 지배자</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#29415f;--cyan:#67e8f9;--gold:#facc15}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1b3555,#0b1220 58%);font-family:system-ui,-apple-system,"맑은 고딕",sans-serif;color:#edf6ff;display:grid;place-items:center;padding:22px}
-.game{width:min(100%,620px);background:#101d30;border:1px solid #29415f;border-radius:24px;padding:22px;box-shadow:0 24px 80px #0008}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1b3555,#0b1220 58%);font-family:system-ui,-apple-system,"맑은 고딕",sans-serif;color:#edf6ff;display:grid;place-items:center;padding:16px}
+.game{width:min(100%,620px);background:#101d30;border:1px solid #29415f;border-radius:24px;padding:clamp(14px,3vw,22px);box-shadow:0 24px 80px #0008}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:clamp(27px,6vw,40px);letter-spacing:3px;margin:0;color:var(--cyan)}
-.sub{color:#9db4ce;margin:4px 0 18px}
-.pill{background:#173c43;color:#8ff5dd;border:1px solid #286b68;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700}
+.sub{color:#9db4ce;margin:4px 0 18px;font-size:14px}
+.pill{background:#173c43;color:#8ff5dd;border:1px solid #286b68;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
 .stats{display:flex;gap:10px;margin:14px 0}
-.stat{background:#192b43;border:1px solid var(--line);border-radius:12px;padding:10px 13px;flex:1;color:#a9bfd8;font-size:13px}
+.stat{background:#192b43;border:1px solid var(--line);border-radius:12px;padding:10px 13px;flex:1;color:#a9bfd8;font-size:13px;min-width:0}
 .stat strong{display:block;color:white;font-size:19px;margin-top:2px}
-.board-wrap{background:#0b1627;border:1px solid #29415f;border-radius:18px;padding:12px}
-.board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:min(100%,450px);margin:auto;aspect-ratio:1}
-.cell{border-radius:9px;background:#1b2c43;display:grid;place-items:center;font-size:clamp(20px,5vw,32px);border:1px solid #2a405c;user-select:none}
+.board-wrap{background:#0b1627;border:1px solid #29415f;border-radius:18px;padding:clamp(8px,2vw,12px)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,450px);aspect-ratio:1/1;margin:auto}
+.cell{min-width:0;min-height:0;aspect-ratio:1;border-radius:9px;background:#1b2c43;display:grid;place-items:center;font-size:clamp(18px,4.5vw,32px);border:1px solid #2a405c;user-select:none}
 .wall{background:linear-gradient(145deg,#52677f,#263b54);box-shadow:inset 0 2px 4px #ffffff22}
 .player{background:#164d65;border:2px solid #67e8f9;box-shadow:0 0 18px #22d3ee66}
 .goal{background:#244a36;border:1px solid #4ade80}
 .star{background:#55451b;border:1px solid #eab308}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-button{border:1px solid #355575;background:#1b3552;color:#effaff;border-radius:12px;padding:13px 12px;font-size:15px;font-weight:700;cursor:pointer;transition:.15s}
-button:hover{filter:brightness(1.2);transform:translateY(-1px)}
-button:active{transform:translateY(1px)}
+button{border:1px solid #355575;background:#1b3552;color:#effaff;border-radius:12px;padding:13px 12px;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button:active{filter:brightness(1.2);transform:translateY(1px)}
 .primary{background:linear-gradient(135deg,#087e9a,#155e75);border-color:#22d3ee}
 .dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px auto 0;max-width:260px}
 .dpad button{padding:12px 4px;font-size:19px}
@@ -34,7 +34,7 @@ button:active{transform:translateY(1px)}
 .hint{font-size:13px;line-height:1.6;color:#9db4ce;margin:14px 2px 0}
 .message{min-height:28px;text-align:center;color:#fde68a;font-weight:700;margin:12px 0 0}
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;color:#a9bfd8;font-size:12px;margin-top:12px}
-@media(max-width:430px){.game{padding:15px}.cell{gap:2px}.stats{gap:6px}.stat{padding:8px}.controls button{font-size:13px}}
+@media(max-width:430px){body{padding:8px}.game{border-radius:18px}.stats{gap:6px}.stat{padding:8px;font-size:12px}.stat strong{font-size:17px}.board{gap:4px}.cell{border-radius:6px}.controls button{font-size:13px;padding:12px 6px}}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@ button:active{transform:translateY(1px)}
   <header><h1>GRAVITY</h1><span class="pill">중력 퍼즐 게임</span></header>
   <p class="sub">중력의 방향을 바꾸고 별을 모아 출구로 탈출하라!</p>
   <section class="stats">
-    <div class="stat">스테이지<strong id="stage">1 / 3</strong></div>
+    <div class="stat">스테이지<strong id="stage">1 / 5</strong></div>
     <div class="stat">이동 횟수<strong id="moves">0</strong></div>
     <div class="stat">별 획득<strong id="starStatus">0 / 1</strong></div>
   </section>
@@ -56,53 +56,80 @@ button:active{transform:translateY(1px)}
     <button class="primary" id="apply">중력 적용하기</button>
     <button id="reset">스테이지 다시 시작</button>
   </div>
-  <p class="hint">방향 버튼으로 중력을 선택한 뒤 <b>중력 적용하기</b>를 누르세요. 캐릭터는 벽이나 맵 끝에 닿을 때까지 미끄러집니다. 키보드 방향키로도 조작할 수 있어요.</p>
-  <div id="message" class="message" role="status">중력 방향을 선택해 보세요!</div>
+  <p class="hint">방향 버튼으로 중력을 선택한 뒤 <b>중력 적용하기</b>를 누르세요. 캐릭터는 벽이나 맵 끝에 닿을 때까지 미끄러집니다. 이동 경로에 별이 있으면 지나가면서 획득합니다. 키보드 방향키와 Enter 키로도 조작할 수 있어요.</p>
+  <div id="message" class="message" role="status" aria-live="polite">중력 방향을 선택해 보세요!</div>
 </main>
 <script>
-const stages = [
+'use strict';
+const SIZE=6;
+const stages=[
  {start:[0,5],goal:[5,0],star:[4,1],walls:[[1,1],[3,1],[1,3],[3,3],[4,3],[2,4]]},
  {start:[0,5],goal:[5,0],star:[3,2],walls:[[2,0],[2,1],[2,3],[4,3],[1,4],[4,5],[4,1]]},
- {start:[0,5],goal:[5,0],star:[4,2],walls:[[1,1],[3,1],[5,1],[1,3],[3,3],[5,3],[2,5],[4,4]]}
+ {start:[0,5],goal:[5,0],star:[4,2],walls:[[1,1],[3,1],[5,1],[1,3],[3,3],[5,3],[2,5],[4,4]]},
+ {start:[0,0],goal:[5,5],star:[3,4],walls:[[2,0],[2,1],[4,1],[1,2],[3,2],[4,3],[1,4]]},
+ {start:[5,5],goal:[0,0],star:[1,2],walls:[[3,5],[3,4],[1,4],[4,3],[2,2],[4,1],[2,0]]}
 ];
 const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-let stage=0,player,moves,hasStar,won,selected='down';
+let stage=0,player=[0,0],moves=0,hasStar=false,won=false,selected='down';
 const $=id=>document.getElementById(id);
-function setup(){const s=stages[stage];player=[...s.start];moves=0;hasStar=false;won=false;selected='down';$('message').textContent='중력 방향을 선택해 보세요!';render();}
+const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const hasWall=(s,x,y)=>s.walls.some(([a,b])=>a===x&&b===y);
+function setup(){
+ const s=stages[stage];player=[...s.start];moves=0;hasStar=false;won=false;selected='down';
+ $('message').textContent='중력 방향을 선택해 보세요!';
+ $('apply').textContent='중력 적용하기';render();
+}
 function render(){
- const s=stages[stage],board=$('board');board.innerHTML='';
- for(let y=0;y<6;y++)for(let x=0;x<6;x++){
+ const s=stages[stage],board=$('board');board.replaceChildren();
+ for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
   const c=document.createElement('div');c.className='cell';
-  const wall=s.walls.some(([a,b])=>a===x&&b===y);
-  if(wall){c.classList.add('wall');c.textContent='🧱';}
-  else if(player[0]===x&&player[1]===y){c.classList.add('player');c.textContent='🧑‍🚀';}
-  else if(s.goal[0]===x&&s.goal[1]===y){c.classList.add('goal');c.textContent='🚪';}
-  else if(!hasStar&&s.star[0]===x&&s.star[1]===y){c.classList.add('star');c.textContent='⭐';}
-  else c.textContent='';
+  if(hasWall(s,x,y)){c.classList.add('wall');c.textContent='🧱';}
+  else if(same(player,[x,y])){c.classList.add('player');c.textContent='🧑‍🚀';}
+  else if(same(s.goal,[x,y])){c.classList.add('goal');c.textContent='🚪';}
+  else if(!hasStar&&same(s.star,[x,y])){c.classList.add('star');c.textContent='⭐';}
   board.appendChild(c);
  }
- $('stage').textContent=\`\${stage+1} / \${stages.length}\`;$('moves').textContent=moves;$('starStatus').textContent=hasStar?'1 / 1':'0 / 1';
+ $('stage').textContent=(stage+1)+' / '+stages.length;
+ $('moves').textContent=moves;
+ $('starStatus').textContent=hasStar?'1 / 1':'0 / 1';
  document.querySelectorAll('[data-dir]').forEach(b=>b.style.outline=b.dataset.dir===selected?'2px solid #67e8f9':'none');
 }
 function applyGravity(){
  if(won)return;
- const [dx,dy]=dirs[selected],s=stages[stage];let [x,y]=player;
- for(let i=0;i<6;i++){const nx=x+dx,ny=y+dy;if(nx<0||nx>=6||ny<0||ny>=6||s.walls.some(([a,b])=>a===nx&&b===ny))break;x=nx;y=ny;}
- if(x===player[0]&&y===player[1]){$('message').textContent='이 방향으로는 움직일 수 없어요!';return;}
- player=[x,y];moves++;
- if(x===s.star[0]&&y===s.star[1]){hasStar=true;$('message').textContent='⭐ 별을 획득했어요!';}
- if(x===s.goal[0]&&y===s.goal[1]){
-  won=true;$('message').textContent=hasStar?'🎉 별을 모으고 스테이지 클리어!':'출구 도착! 별도 모으면 더 좋아요.';
-  $('apply').textContent=stage===stages.length-1?'게임 다시 시작':'다음 스테이지';
-  $('apply').onclick=nextStage;
+ const [dx,dy]=dirs[selected],s=stages[stage];let [x,y]=player,steps=0,collected=false;
+ while(steps<SIZE){
+  const nx=x+dx,ny=y+dy;
+  if(nx<0||nx>=SIZE||ny<0||ny>=SIZE||hasWall(s,nx,ny))break;
+  x=nx;y=ny;steps++;
+  if(!hasStar&&same([x,y],s.star)){hasStar=true;collected=true;}
  }
+ if(x===player[0]&&y===player[1]){
+  $('message').textContent='이 방향으로는 움직일 수 없어요!';return;
+ }
+ player=[x,y];moves++;
+ if(same(player,s.goal)){
+  won=true;
+  $('message').textContent=hasStar?'🎉 별을 모으고 스테이지 클리어!':'출구 도착! 별을 놓쳤어요. 다시 도전해 보세요!';
+  $('apply').textContent=stage===stages.length-1?'게임 다시 시작':'다음 스테이지';
+ }else if(collected){$('message').textContent='⭐ 별을 획득했어요! 출구를 찾아보세요.';}
+ else{$('message').textContent='중력이 적용됐어요. 다음 방향을 선택하세요.';}
  render();
 }
-function nextStage(){if(!won)return;if(stage<stages.length-1)stage++;else stage=0;$('apply').textContent='중력 적용하기';$('apply').onclick=applyGravity;setup();}
-document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.dir;render();}));
-$('apply').addEventListener('click',applyGravity);
-$('reset').addEventListener('click',()=>{$('apply').textContent='중력 적용하기';$('apply').onclick=applyGravity;setup();});
-document.addEventListener('keydown',e=>{const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(map[e.key]){e.preventDefault();selected=map[e.key];render();}if(e.key==='Enter'||e.key===' '){e.preventDefault();applyGravity();}});
+function nextStage(){
+ if(!won)return;
+ stage=stage<stages.length-1?stage+1:0;
+ setup();
+}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{
+ selected=b.dataset.dir;render();
+}));
+$('apply').addEventListener('click',()=>won?nextStage():applyGravity());
+$('reset').addEventListener('click',setup);
+document.addEventListener('keydown',e=>{
+ const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+ if(map[e.key]){e.preventDefault();selected=map[e.key];render();}
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();won?nextStage():applyGravity();}
+});
 setup();
 </script>
 </body>
