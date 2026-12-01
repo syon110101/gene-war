@@ -70,7 +70,7 @@ const W=8,H=8,R=.27;
 const levels=[
 {name:'기초 훈련',desc:'낮은 장애물을 넘어 코어를 회수하세요.',start:[.5,6.5],star:[4.5,5.45],goal:[7,6],walls:[[2,6],[5,6]]},
 {name:'두 개의 장벽',desc:'점프 높이를 조절해 연속 장애물을 통과하세요.',start:[.5,6.5],star:[3.5,5.45],goal:[7,6],walls:[[2,6],[3,6],[5,6]]},
-{name:'계단 구간',desc:'높이가 다른 발판을 활용해 이동하세요.',start:[.5,6.5],star:[4.5,4.45],goal:[7,6],walls:[[2,6],[3,5],[4,4],[6,6]]},
+{name:'계단 구간',desc:'높이가 다른 발판을 활용해 이동하세요.',start:[.5,6.5],star:[5.5,3.45],goal:[7,6],walls:[[2,6],[3,5],[4,4],[6,6]]},
 {name:'낮은 중력',desc:'중력을 낮추면 공중에 더 오래 머무를 수 있습니다.',start:[.5,6.5],star:[5.5,4.45],goal:[7,6],walls:[[2,6],[3,6],[4,5],[5,5]]},
 {name:'정밀 착지',desc:'작은 발판 사이를 점프로 건너세요.',start:[.5,6.5],star:[4.5,4.45],goal:[7,6],walls:[[2,6],[3,5],[5,5],[6,6]]},
 {name:'긴 도약',desc:'중력 강도를 바꾸며 긴 점프를 시도하세요.',start:[.5,6.5],star:[5.5,4.45],goal:[7,6],walls:[[1,6],[2,6],[4,6],[5,5],[6,5]]},
@@ -83,7 +83,7 @@ let level=0,player={x:.5,y:6.5,vx:0,vy:0},gravity=5,held={left:false,right:false
 const data=()=>levels[level];
 function reset(){
  cancelAnimationFrame(raf);running=false;won=false;hasCore=false;moves=0;grounded=false;held={left:false,right:false};
- player={x:data().start[0],y:data().start[1],vx:0,vy:0};
+ player={x:data().start[0],y:data().start[1],vx:0,vy:0};grounded=true;
  $('overlay').classList.remove('show');$('message').className='message';$('message').textContent='에너지 코어를 획득한 뒤 출구로 이동하세요.';
  $('startBtn').textContent='▶ 시뮬레이션 시작';$('stage').innerHTML=String(level+1).padStart(2,'0')+' <small>/ 10</small>';
  $('levelNumber').textContent=String(level+1).padStart(2,'0');$('levelName').textContent=data().name;$('levelDesc').textContent=data().desc;
@@ -120,7 +120,7 @@ function frame(now){
  player.vx+=(target*speed-player.vx)*Math.min(1,dt*13);
  player.vy=Math.min(player.vy+gravity*dt,9);
  moveAxis('x',player.vx*dt);grounded=false;moveAxis('y',player.vy*dt);
- if(player.y+R>=H){player.y=H-R;player.vy=0;grounded=true;}
+ if(player.y+R>=7){player.y=7-R;player.vy=0;grounded=true;}
  if(player.y-R<=0){player.y=R;player.vy=Math.max(0,player.vy);}
  collectAndCheck();placeAvatar();if(running)raf=requestAnimationFrame(frame);
 }
