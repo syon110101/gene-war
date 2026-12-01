@@ -1,47 +1,109 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>유전자 전쟁: 최강의 군단</title><style>
-:root{font-family:system-ui,'Malgun Gothic',sans-serif;color:#e9efff;background:#0b1020}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0,#24365c,#0b1020 55%);min-height:100vh}header{padding:22px 4%;border-bottom:1px solid #354261;background:#10192cbb}h1{margin:0;font-size:27px}small,.muted{color:#9daecb}nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 4%}button{cursor:pointer;border:1px solid #536ba0;background:#253b68;color:white;padding:10px 14px;border-radius:10px;font-weight:700}button:hover{background:#37538b}button:disabled{opacity:.4;cursor:not-allowed}.active,.primary{background:#5365c9}main{padding:0 4% 40px;max-width:1450px;margin:auto}.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.stat,.panel,.creature{background:#17233b;border:1px solid #334362;border-radius:16px;padding:17px}.stat strong{font-size:22px;color:#c2d4ff}.panel{margin:14px 0}.creature{position:relative;min-height:270px}.creature.selected{outline:2px solid #7ba9ff}.sprite{width:140px;height:130px;margin:auto;display:block}.title{font-weight:800;font-size:18px}.tag{font-size:12px;color:#b7c9ef;background:#263a5e;padding:3px 7px;border-radius:7px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.bar{height:7px;border-radius:10px;background:#354461;overflow:hidden}.bar span{display:block;height:100%;background:#70d2b4}select,input{background:#0d1830;color:#fff;border:1px solid #536585;border-radius:8px;padding:10px;max-width:100%}section[hidden]{display:none}#toast{position:fixed;bottom:18px;right:18px;background:#dbe8ff;color:#0d1830;padding:14px;border-radius:12px;display:none;z-index:10}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.log{max-height:260px;overflow:auto;white-space:pre-line;background:#0c1629;padding:14px;border-radius:10px;line-height:1.7}.formation{display:grid;grid-template-columns:repeat(3,minmax(100px,1fr));gap:10px}.slot{border:1px dashed #6d80ab;border-radius:10px;padding:12px;min-height:65px}.slot.front{background:#253957}.slot.back{background:#1a2b48}h2{margin:12px 0}p{line-height:1.55}@media(max-width:600px){h1{font-size:21px}.formation{grid-template-columns:repeat(2,1fr)}}
-
-/* Squad war interface */
-.war-panel{background:linear-gradient(145deg,#1b2a40,#111c2d);border:1px solid #435675;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
-.war-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}
-.war-heading h2{font-size:25px;margin:5px 0}.war-heading p{color:#b7c6d8;margin:5px 0}
-.eyebrow{font-size:10px;letter-spacing:2px;color:#d6b77b;font-weight:900}
-.war-chip{background:#2a3b51;border:1px solid #64748b;border-radius:30px;padding:9px 14px;color:#e7d4a7;white-space:nowrap}
-.squad-setup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.squad-setup{background:#111d2e;border:1px solid #435675;border-radius:14px;padding:14px}
-.squad-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}.squad-title b{display:block;font-size:16px}.squad-title small{display:block;color:#9fb0c7;margin-top:3px}
-.squad-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#344968;color:#f1d59c;font-weight:900;font-size:20px}
-.member-slot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;color:#aebdd1;font-size:12px}.member-slot select{width:65%;min-width:0}
-.squad-foot{border-top:1px solid #33445b;margin-top:12px;padding-top:10px;display:flex;flex-wrap:wrap;gap:5px}.squad-foot span{font-size:11px;color:#d7e2f2;background:#283c55;padding:4px 7px;border-radius:6px}.squad-foot .empty-label{background:none;color:#8495aa}
-.war-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:17px}.war-actions .primary,.war-result .primary{background:#a87942;border-color:#e2bc7e;color:#fff7e8}
-.rules h3{margin-top:0}.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rule-grid>div{background:#101b2a;padding:13px;border-radius:10px}.rule-grid b{color:#e8d3a7}.rule-grid p{font-size:13px;color:#aabbd0;margin:5px 0 0}
-.battlefield-panel{padding:16px}.battlefield-wrap{position:relative;border:2px solid #62715e;border-radius:14px;overflow:hidden;background:#17272b;box-shadow:inset 0 0 35px #0009}
-#war-canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
-.battle-overlay{position:absolute;left:12px;right:12px;top:9px;display:flex;justify-content:space-between;pointer-events:none;font-size:10px;font-weight:900;letter-spacing:1px;color:#f1e8ce;text-shadow:0 2px 4px #000}
-.war-command-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1a29;border:1px solid #3e5068;padding:12px;border-radius:12px;margin-top:12px}
-.selected-info{min-width:145px;flex:1}.selected-info b,.selected-info small{display:block}.selected-info small{font-size:11px;color:#a8b8cd;margin-top:4px}
-.command-buttons{display:flex;flex-wrap:wrap;gap:6px}.command-buttons button{padding:8px 10px;font-size:12px}.command-buttons .skill-command{background:#6c4b81;border-color:#b79acb}
-.pause-button{background:#34465b}
-.war-status-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.war-status-grid>div{background:#111c2b;border:1px solid #3b4e67;border-radius:12px;padding:12px}.war-status-grid>div>b{display:block;margin-bottom:9px;color:#e4d3ae}
-.status-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.status-unit{display:flex;flex-direction:column;text-align:left;gap:4px;padding:9px;background:#263a50;border:1px solid #536981;border-radius:9px;color:#e8edf3;min-width:0}.status-unit span,.status-unit small{font-size:10px;color:#aebfd1}.status-unit.chosen{outline:2px solid #e4c27e;background:#3b4650}.enemy-status{background:#3b2b31;border-color:#73505a}
-.war-log{margin-top:12px;padding:10px 13px;background:#0c1521;border-radius:10px;min-height:64px;max-height:130px;overflow:auto;color:#b9c8d9;font-size:12px;line-height:1.7}.war-result{text-align:center;padding:25px;background:#293c4a;border:1px solid #a68b5c;border-radius:16px;margin:14px 0}.war-result h2{font-size:32px;color:#f0d59e}
-@media(max-width:800px){.squad-setup-grid{grid-template-columns:1fr}.war-heading{align-items:flex-start;flex-direction:column}.rule-grid{grid-template-columns:1fr}.war-status-grid{grid-template-columns:1fr}.status-list{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.war-panel{padding:12px}.war-command-bar{align-items:stretch}.command-buttons{width:100%}.command-buttons button{flex:1 1 30%}.pause-button{width:100%}.war-chip{white-space:normal}.member-slot{align-items:flex-start;flex-direction:column}.member-slot select{width:100%}}
-
-</style></head><body><header><h1>🧬 유전자 전쟁: 최강의 군단</h1><small>GENE WAR: THE STRONGEST LEGION · 연구소 지휘관</small></header><nav id="nav"></nav><main><div id="resources" class="stats"></div><div id="view"></div></main><div id="toast"></div><script>
-const KEY='gene-war-save-v1';const loci=['A','B','C'];const traits={A:['파란색','노란색'],B:['단단한 외골격','부드러운 외골격'],C:['큰 날개','작은 날개']};const tabs=['연구소','생명체','교배 시설','군단·전투','훈련·연구','유전자 도감'];let tab='연구소';let state;let parent1='',parent2='',selected='';const rand=n=>Math.floor(Math.random()*n);const pick=a=>a[rand(a.length)];const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);const genotype=()=>Object.fromEntries(loci.map(l=>[l,pick([l,l.toLowerCase()])+pick([l,l.toLowerCase()])]));const expressed=(g,l)=>g[l].includes(l);const gstr=g=>loci.map(l=>g[l]).join(' ');const key=g=>loci.map(l=>g[l].split('').sort((a,b)=>a===l?-1:b===l?1:0).join('')).join('-');
-function create(g=genotype(),parents=[],generation=1){const id=uid(),hard=expressed(g,'B'),wing=expressed(g,'C'),blue=expressed(g,'A');return{id,name:'개체-'+id.slice(0,4).toUpperCase(),species:'에테르 비스트',g,parents,generation,level:1,xp:0,bonus:0,hp:85+(hard?18:6)+(blue?5:12),atk:15+(wing?5:2)+(blue?1:4),def:6+(hard?7:2),speed:wing?1.25:1.5,created:new Date().toLocaleString('ko-KR')}}
-function init(){let a=create({A:'Aa',B:'Bb',C:'Cc'}),b=create({A:'aa',B:'Bb',C:'cc'}),c=create({A:'AA',B:'bb',C:'Cc'});return{units:[a,b,c],gold:350,data:90,energy:130,crystal:5,stage:1,wins:0,capacity:12,lab:1,training:1,formation:[a.id,b.id,c.id,null,null,null],seen:{[key(a.g)]:1,[key(b.g)]:1,[key(c.g)]:1},log:['연구소가 설립되었습니다. 첫 군단을 편성하세요.']}}function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.units))return x}catch(e){}return init()}state=load();function save(){localStorage.setItem(KEY,JSON.stringify(state))}function toast(t){let e=document.querySelector('#toast');e.textContent=t;e.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display='none',2800)}function unit(id){return state.units.find(x=>x.id===id)}function stats(u){return{hp:u.hp+(u.level-1)*10+u.bonus*4,atk:u.atk+(u.level-1)*3+u.bonus*2,def:u.def+(u.level-1)*2+u.bonus,speed:u.speed}}function sprite(u){let blue=expressed(u.g,'A'),hard=expressed(u.g,'B'),big=expressed(u.g,'C'),body=blue?'#5e9dff':'#f5c75c';return `<svg class="sprite" viewBox="0 0 160 145" role="img" aria-label="${blue?'파란':'노란'} 생명체"><ellipse cx="80" cy="132" rx="52" ry="8" fill="#0b1428"/><path d="M57 71 Q${big?5:35} ${big?2:43} ${big?18:43} ${big?98:91} L60 94Z" fill="#9b8ce8" stroke="#d3c8ff" stroke-width="3"/><path d="M103 71 Q${big?155:125} ${big?2:43} ${big?142:117} ${big?98:91} L100 94Z" fill="#9b8ce8" stroke="#d3c8ff" stroke-width="3"/><path d="M49 118L40 131M111 118L120 131" stroke="${body}" stroke-width="11" stroke-linecap="round"/><ellipse cx="80" cy="89" rx="42" ry="41" fill="${body}" stroke="${hard?'#dbe9ff':'#b69a6a'}" stroke-width="${hard?7:3}"/><path d="M55 51L48 28L73 46M105 51L112 28L87 46" fill="${body}" stroke="#c3d5ff" stroke-width="3"/><circle cx="66" cy="81" r="6" fill="#13243b"/><circle cx="94" cy="81" r="6" fill="#13243b"/><path d="M73 99Q80 107 87 99" fill="none" stroke="#27364c" stroke-width="3" stroke-linecap="round"/>${hard?'<path d="M46 108L60 117L80 110L100 117L114 108" fill="none" stroke="#e6efff" stroke-width="4"/>':''}</svg>`}
-function card(u,actions=''){let s=stats(u);return `<div class="creature">${sprite(u)}<div class="title">${u.name} <span class="tag">G${u.generation} · Lv.${u.level}</span></div><div class="tags"><span class="tag">${gstr(u.g)}</span><span class="tag">${expressed(u.g,'A')?'파랑':'노랑'}</span><span class="tag">${expressed(u.g,'B')?'단단':'부드러움'}</span><span class="tag">${expressed(u.g,'C')?'큰 날개':'작은 날개'}</span></div><div>❤️ ${s.hp}　⚔️ ${s.atk}　🛡️ ${s.def}　⚡ ${s.speed.toFixed(2)}</div><small>경험치 ${u.xp}/${u.level*35} · 부모 ${u.parents.length?u.parents.map(id=>unit(id)?.name||'기록 없음').join(', '):'시조'}</small><div class="row" style="margin-top:12px">${actions}</div></div>`}
-function button(label,fn){return `<button onclick="${fn}">${label}</button>`}function render(){document.querySelector('#nav').innerHTML=tabs.map(t=>`<button class="${t===tab?'active':''}" onclick="changeTab('${t}')">${t}</button>`).join('');document.querySelector('#resources').innerHTML=[['🪙 골드',state.gold],['🔬 연구 데이터',state.data],['💚 생명 에너지',state.energy],['💎 결정 조각',state.crystal],['🏠 수용량',`${state.units.length}/${state.capacity}`],['🏆 승리',state.wins]].map(([n,v])=>`<div class="stat"><small>${n}</small><br><strong>${v}</strong></div>`).join('');let html='';if(tab==='연구소')html=home();if(tab==='생명체')html=`<h2>보유 생명체</h2><div class="grid">${state.units.map(u=>card(u,button('이름 변경',`renameUnit('${u.id}')`)+button('혈통 보기',`lineage('${u.id}')`))).join('')}</div>`;if(tab==='교배 시설')html=breedView();if(tab==='군단·전투')html=battleView();if(tab==='훈련·연구')html=upgradeView();if(tab==='유전자 도감')html=dexView();document.querySelector('#view').innerHTML=html}
-function changeTab(t){tab=t;render()}function home(){return `<div class="panel"><h2>지휘관님, 연구소에 오신 것을 환영합니다.</h2><p>전투로 자원을 확보하고, 생명체를 교배해 유전자 조합을 발견하세요. 교배는 형질별로 부모의 대립유전자를 하나씩 무작위로 전달합니다.</p><div class="row">${button('🧬 교배 시작',"changeTab('교배 시설')")}${button('⚔️ 전투 시작',"changeTab('군단·전투')")}${button('📖 도감 보기',"changeTab('유전자 도감')")}</div></div><div class="panel"><h2>최근 기록</h2><div class="log">${state.log.slice(-12).reverse().join('\n')}</div></div>`}
-function breedView(){let options=state.units.map(u=>`<option value="${u.id}">${u.name} (${gstr(u.g)})</option>`).join('');if(!unit(parent1))parent1=state.units[0]?.id||'';if(!unit(parent2))parent2=state.units[1]?.id||state.units[0]?.id||'';let a=unit(parent1),b=unit(parent2);return `<div class="panel"><h2>🧬 번식 시설</h2><p>교배 비용: 생명 에너지 25 + 골드 30 · 보유 한도 ${state.capacity}마리</p><div class="row"><label>부모 1 <select onchange="parent1=this.value;render()">${options.replace(`value="${parent1}"`,`value="${parent1}" selected`)}</select></label><label>부모 2 <select onchange="parent2=this.value;render()">${options.replace(`value="${parent2}"`,`value="${parent2}" selected`)}</select></label>${button('자손 탄생', 'breed()')}</div><p>부모 유전자: ${a?gstr(a.g):'-'} × ${b?gstr(b.g):'-'}</p><h3>자손 유전자 확률</h3>${a&&b?loci.map(l=>`<p>${l} 형질: ${Object.entries(prob(a.g[l],b.g[l],l)).map(([g,p])=>`${g} ${(p*100).toFixed(0)}%`).join(' · ')}</p>`).join(''):''}</div>`}
-function prob(a,b,l){let out={};for(let x of a)for(let y of b){let g=[x,y].sort((p,q)=>p===l?-1:q===l?1:0).join('');out[g]=(out[g]||0)+.25}return out}function breed(){let a=unit(parent1),b=unit(parent2);if(!a||!b||a.id===b.id)return toast('서로 다른 부모 두 마리를 선택하세요.');if(state.units.length>=state.capacity)return toast('기지 수용량을 늘려주세요.');if(state.energy<25||state.gold<30)return toast('교배 자원이 부족합니다.');let g={};for(let l of loci)g[l]=pick([...a.g[l]])+pick([...b.g[l]]);let child=create(g,[a.id,b.id],Math.max(a.generation,b.generation)+1);state.units.push(child);state.energy-=25;state.gold-=30;let k=key(g),newGene=!state.seen[k];state.seen[k]=(state.seen[k]||0)+1;if(newGene){state.data+=15;state.crystal+=1}state.log.push(`${child.name} 탄생! ${gstr(g)}${newGene?' · 신규 유전자 조합 발견!':''}`);save();render();toast(`🎉 ${child.name} 탄생! ${gstr(g)}`)}
-function battleView(){let options=`<option value="">— 비우기 —</option>`+state.units.map(u=>`<option value="${u.id}">${u.name} Lv.${u.level}</option>`).join('');return `<div class="panel"><h2>⚔️ 군단 편성</h2><p>앞줄은 공격을 먼저 받습니다. 뒷줄은 앞줄이 살아 있는 동안 보호받습니다. 각 개체는 공격 속도에 따라 행동합니다.</p><div class="formation">${state.formation.map((id,i)=>`<div class="slot ${i<3?'front':'back'}"><b>${i<3?'전열':'후열'} ${i%3+1}</b><br><select onchange="setSlot(${i},this.value)">${options.replace(`value="${id||''}"`,`value="${id||''}" selected`)}</select></div>`).join('')}</div><div class="row" style="margin-top:14px">${button('최강 자동 편성','autoFormation()')}${button(`스테이지 ${state.stage} 전투 시작`,'fight()')}</div></div><div class="panel"><h2>전투 기록</h2><div class="log">${state.log.filter(x=>x.includes('전투')||x.includes('승리')||x.includes('패배')).slice(-12).reverse().join('\n')||'아직 전투 기록이 없습니다.'}</div></div>`}
-function setSlot(i,id){if(id&&state.formation.some((x,j)=>j!==i&&x===id))return toast('같은 생명체는 중복 편성할 수 없습니다.');state.formation[i]=id||null;save();render()}function autoFormation(){state.formation=[...state.units].sort((a,b)=>{let x=stats(a),y=stats(b);return(y.hp+y.atk*5+y.def*4)-(x.hp+x.atk*5+x.def*4)}).slice(0,6).map(u=>u.id);while(state.formation.length<6)state.formation.push(null);save();render()}
-function fight(){let army=state.formation.map((id,i)=>id?{u:unit(id),pos:i}:null).filter(x=>x&&x.u);if(!army.length)return toast('군단을 편성하세요.');let allies=army.map(({u,pos})=>({...stats(u),name:u.name,pos,id:u.id,cur:stats(u).hp,charge:0}));let enemies=Array.from({length:Math.min(3+Math.floor(state.stage/3),6)},(_,i)=>({name:`그림자 ${i+1}`,hp:55+state.stage*12,cur:55+state.stage*12,atk:10+state.stage*3,def:3+state.stage,speed:1+state.stage*.04,charge:0,pos:i}));let events=[];function target(group){let alive=group.filter(x=>x.cur>0);if(!alive.length)return null;let front=alive.filter(x=>x.pos<3);return pick(front.length?front:alive)}for(let tick=0;tick<180&&allies.some(x=>x.cur>0)&&enemies.some(x=>x.cur>0);tick++){let actors=[...allies.map(x=>({...x,side:0})),...enemies.map(x=>({...x,side:1}))];for(let a of actors){let original=(a.side?enemies:allies).find(x=>x.name===a.name);if(!original||original.cur<=0)continue;original.charge+=original.speed;if(original.charge<1)continue;original.charge-=1;let t=target(a.side?allies:enemies);if(!t)break;let dmg=Math.max(1,Math.round(original.atk*(.85+Math.random()*.3)-t.def*.6));t.cur-=dmg;if(events.length<26)events.push(`${original.name} → ${t.name} ${dmg} 피해${t.cur<=0?' (격파)':''}`)}}let win=allies.some(x=>x.cur>0)&&!enemies.some(x=>x.cur>0);if(win){let gold=60+state.stage*18,data=12+state.stage*3,energy=20+state.stage*2;state.gold+=gold;state.data+=data;state.energy+=energy;state.wins++;state.stage++;for(let a of army){let u=a.u;u.xp+=25+state.stage*6;while(u.xp>=u.level*35){u.xp-=u.level*35;u.level++}}state.log.push(`스테이지 ${state.stage-1} 전투 승리! 골드 +${gold}, 데이터 +${data}, 에너지 +${energy}`)}else{state.energy+=8;state.log.push(`스테이지 ${state.stage} 전투 패배. 군단을 훈련하고 재도전하세요.`)}save();render();let box=document.querySelector('#view');box.insertAdjacentHTML('afterbegin',`<div class="panel"><h2>${win?'🏆 승리!':'💥 패배'}</h2><div class="log">${events.join('\n')}</div></div>`)}
-function upgradeView(){return `<div class="grid"><div class="panel"><h2>🏠 기지 확장</h2><p>현재 수용량: ${state.capacity}마리</p>${button('수용량 +6 (골드 180, 결정 2)','expand()')}</div><div class="panel"><h2>🔬 연구소 Lv.${state.lab}</h2><p>연구 수준을 높이면 연구 데이터로 생명 에너지를 생성할 수 있습니다.</p>${button('연구소 업그레이드 (데이터 70, 골드 100)','labUp()')}${button(`에너지 +${30+state.lab*10} (데이터 25)`,'convertEnergy()')}</div><div class="panel"><h2>🏋️ 개체 훈련</h2><p>골드 45, 에너지 12를 사용해 개체의 능력치를 영구 강화합니다.</p><select id="trainUnit">${state.units.map(u=>`<option value="${u.id}">${u.name} (훈련 ${u.bonus})</option>`).join('')}</select>${button('훈련','train()')}</div></div>`}function pay(g=0,d=0,e=0,c=0){if(state.gold<g||state.data<d||state.energy<e||state.crystal<c){toast('자원이 부족합니다.');return false}state.gold-=g;state.data-=d;state.energy-=e;state.crystal-=c;return true}function expand(){if(!pay(180,0,0,2))return;state.capacity+=6;save();render()}function labUp(){if(!pay(100,70))return;state.lab++;save();render()}function convertEnergy(){if(!pay(0,25))return;state.energy+=30+state.lab*10;save();render()}function train(){let id=document.querySelector('#trainUnit').value;if(!pay(45,0,12))return;unit(id).bonus++;save();render();toast('훈련 완료!')}
-function dexView(){let combos=Object.keys(state.seen);return `<div class="panel"><h2>📖 유전자 도감</h2><p>발견한 유전자형 조합: <b>${combos.length} / 27</b> · 각 형질 3가지 유전자형, 총 3³ = 27가지</p><div class="bar"><span style="width:${combos.length/27*100}%"></span></div><p>발견 기록: ${combos.map(k=>`<span class="tag">${k} (${state.seen[k]}회)</span>`).join(' ')}</p><h3>형질 설명</h3><p>A/a: 파랑/노랑 · B/b: 단단함/부드러움 · C/c: 큰 날개/작은 날개</p></div><div class="grid">${state.units.map(u=>card(u,button('혈통 확인',`lineage('${u.id}')`))).join('')}</div>`}
-function renameUnit(id){let u=unit(id),n=prompt('생명체 이름을 입력하세요.',u.name);if(n&&n.trim()){u.name=n.trim().slice(0,24);save();render()}}function lineage(id){let u=unit(id);let chain=(x,depth=0)=>{if(!x||depth>8)return '';return `${'　'.repeat(depth)}${x.name} (G${x.generation}, ${gstr(x.g)})\n`+x.parents.map(p=>chain(unit(p),depth+1)).join('')};let children=state.units.filter(x=>x.parents.includes(id));alert(`🧬 ${u.name} 혈통\n\n${chain(u)}\n자손: ${children.map(x=>x.name).join(', ')||'없음'}`)}function resetGame(){if(confirm('저장된 진행 상태를 모두 삭제하고 새로 시작할까요?')){state=init();save();tab='연구소';render()}}window.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='r'){e.preventDefault();resetGame()}});render();
-</script><script src="battle.js"></script><script src="redesign.js"></script><script src="creature-art.js"></script><script src="squad-war.js"></script>
-</body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAVITY - 중력의 지배자</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#29415f;--cyan:#67e8f9;--gold:#facc15}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1b3555,#0b1220 58%);font-family:system-ui,-apple-system,"맑은 고딕",sans-serif;color:#edf6ff;display:grid;place-items:center;padding:22px}
+.game{width:min(100%,620px);background:#101d30;border:1px solid #29415f;border-radius:24px;padding:22px;box-shadow:0 24px 80px #0008}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(27px,6vw,40px);letter-spacing:3px;margin:0;color:var(--cyan)}
+.sub{color:#9db4ce;margin:4px 0 18px}
+.pill{background:#173c43;color:#8ff5dd;border:1px solid #286b68;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{background:#192b43;border:1px solid var(--line);border-radius:12px;padding:10px 13px;flex:1;color:#a9bfd8;font-size:13px}
+.stat strong{display:block;color:white;font-size:19px;margin-top:2px}
+.board-wrap{background:#0b1627;border:1px solid #29415f;border-radius:18px;padding:12px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:min(100%,450px);margin:auto;aspect-ratio:1}
+.cell{border-radius:9px;background:#1b2c43;display:grid;place-items:center;font-size:clamp(20px,5vw,32px);border:1px solid #2a405c;user-select:none}
+.wall{background:linear-gradient(145deg,#52677f,#263b54);box-shadow:inset 0 2px 4px #ffffff22}
+.player{background:#164d65;border:2px solid #67e8f9;box-shadow:0 0 18px #22d3ee66}
+.goal{background:#244a36;border:1px solid #4ade80}
+.star{background:#55451b;border:1px solid #eab308}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button{border:1px solid #355575;background:#1b3552;color:#effaff;border-radius:12px;padding:13px 12px;font-size:15px;font-weight:700;cursor:pointer;transition:.15s}
+button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+.primary{background:linear-gradient(135deg,#087e9a,#155e75);border-color:#22d3ee}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px auto 0;max-width:260px}
+.dpad button{padding:12px 4px;font-size:19px}
+.dpad .empty{visibility:hidden}
+.hint{font-size:13px;line-height:1.6;color:#9db4ce;margin:14px 2px 0}
+.message{min-height:28px;text-align:center;color:#fde68a;font-weight:700;margin:12px 0 0}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;color:#a9bfd8;font-size:12px;margin-top:12px}
+@media(max-width:430px){.game{padding:15px}.cell{gap:2px}.stats{gap:6px}.stat{padding:8px}.controls button{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="game">
+  <header><h1>GRAVITY</h1><span class="pill">중력 퍼즐 게임</span></header>
+  <p class="sub">중력의 방향을 바꾸고 별을 모아 출구로 탈출하라!</p>
+  <section class="stats">
+    <div class="stat">스테이지<strong id="stage">1 / 3</strong></div>
+    <div class="stat">이동 횟수<strong id="moves">0</strong></div>
+    <div class="stat">별 획득<strong id="starStatus">0 / 1</strong></div>
+  </section>
+  <div class="board-wrap"><div id="board" class="board" aria-label="게임 보드"></div></div>
+  <div class="legend"><span>🧑‍🚀 캐릭터</span><span>🧱 벽</span><span>⭐ 별</span><span>🚪 출구</span></div>
+  <div class="dpad">
+    <span class="empty"></span><button data-dir="up" aria-label="위쪽 중력">⬆️</button><span class="empty"></span>
+    <button data-dir="left" aria-label="왼쪽 중력">⬅️</button><button data-dir="down" aria-label="아래쪽 중력">⬇️</button><button data-dir="right" aria-label="오른쪽 중력">➡️</button>
+  </div>
+  <div class="controls">
+    <button class="primary" id="apply">중력 적용하기</button>
+    <button id="reset">스테이지 다시 시작</button>
+  </div>
+  <p class="hint">방향 버튼으로 중력을 선택한 뒤 <b>중력 적용하기</b>를 누르세요. 캐릭터는 벽이나 맵 끝에 닿을 때까지 미끄러집니다. 키보드 방향키로도 조작할 수 있어요.</p>
+  <div id="message" class="message" role="status">중력 방향을 선택해 보세요!</div>
+</main>
+<script>
+const stages = [
+ {start:[0,5],goal:[5,0],star:[4,1],walls:[[1,1],[3,1],[1,3],[3,3],[4,3],[2,4]]},
+ {start:[0,5],goal:[5,0],star:[3,2],walls:[[2,0],[2,1],[2,3],[4,3],[1,4],[4,5],[4,1]]},
+ {start:[0,5],goal:[5,0],star:[4,2],walls:[[1,1],[3,1],[5,1],[1,3],[3,3],[5,3],[2,5],[4,4]]}
+];
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+let stage=0,player,moves,hasStar,won,selected='down';
+const $=id=>document.getElementById(id);
+function setup(){const s=stages[stage];player=[...s.start];moves=0;hasStar=false;won=false;selected='down';$('message').textContent='중력 방향을 선택해 보세요!';render();}
+function render(){
+ const s=stages[stage],board=$('board');board.innerHTML='';
+ for(let y=0;y<6;y++)for(let x=0;x<6;x++){
+  const c=document.createElement('div');c.className='cell';
+  const wall=s.walls.some(([a,b])=>a===x&&b===y);
+  if(wall){c.classList.add('wall');c.textContent='🧱';}
+  else if(player[0]===x&&player[1]===y){c.classList.add('player');c.textContent='🧑‍🚀';}
+  else if(s.goal[0]===x&&s.goal[1]===y){c.classList.add('goal');c.textContent='🚪';}
+  else if(!hasStar&&s.star[0]===x&&s.star[1]===y){c.classList.add('star');c.textContent='⭐';}
+  else c.textContent='';
+  board.appendChild(c);
+ }
+ $('stage').textContent=\`\${stage+1} / \${stages.length}\`;$('moves').textContent=moves;$('starStatus').textContent=hasStar?'1 / 1':'0 / 1';
+ document.querySelectorAll('[data-dir]').forEach(b=>b.style.outline=b.dataset.dir===selected?'2px solid #67e8f9':'none');
+}
+function applyGravity(){
+ if(won)return;
+ const [dx,dy]=dirs[selected],s=stages[stage];let [x,y]=player;
+ for(let i=0;i<6;i++){const nx=x+dx,ny=y+dy;if(nx<0||nx>=6||ny<0||ny>=6||s.walls.some(([a,b])=>a===nx&&b===ny))break;x=nx;y=ny;}
+ if(x===player[0]&&y===player[1]){$('message').textContent='이 방향으로는 움직일 수 없어요!';return;}
+ player=[x,y];moves++;
+ if(x===s.star[0]&&y===s.star[1]){hasStar=true;$('message').textContent='⭐ 별을 획득했어요!';}
+ if(x===s.goal[0]&&y===s.goal[1]){
+  won=true;$('message').textContent=hasStar?'🎉 별을 모으고 스테이지 클리어!':'출구 도착! 별도 모으면 더 좋아요.';
+  $('apply').textContent=stage===stages.length-1?'게임 다시 시작':'다음 스테이지';
+  $('apply').onclick=nextStage;
+ }
+ render();
+}
+function nextStage(){if(!won)return;if(stage<stages.length-1)stage++;else stage=0;$('apply').textContent='중력 적용하기';$('apply').onclick=applyGravity;setup();}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.dir;render();}));
+$('apply').addEventListener('click',applyGravity);
+$('reset').addEventListener('click',()=>{$('apply').textContent='중력 적용하기';$('apply').onclick=applyGravity;setup();});
+document.addEventListener('keydown',e=>{const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(map[e.key]){e.preventDefault();selected=map[e.key];render();}if(e.key==='Enter'||e.key===' '){e.preventDefault();applyGravity();}});
+setup();
+</script>
+</body>
+</html>
